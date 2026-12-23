@@ -87,14 +87,14 @@ npm install react-native-fieldflow
 
 ## ⚡ Quick Start
 
-Drop `FieldForm` and `FieldInput` into any screen. Focus chaining, keyboard avoidance, and return key types are all handled automatically.
+Drop `FieldForm` and `FieldInput` into any screen. Focus chaining, keyboard avoidance, and return key types are all handled automatically. Pass your submit callback to the screen as `onSubmit`.
 
 ```tsx
 import { FieldForm, FieldInput } from "react-native-fieldflow";
 
-export default function SignUpScreen() {
+export default function SignUpScreen({ onSubmit }: { onSubmit: () => void }) {
   return (
-    <FieldForm onSubmit={handleSubmit}>
+    <FieldForm onSubmit={onSubmit}>
       <FieldInput placeholder="Full name" textContentType="name" />
       <FieldInput
         placeholder="Email"
